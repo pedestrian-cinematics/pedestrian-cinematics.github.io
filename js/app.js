@@ -558,7 +558,8 @@
       teaserMod(it),
       mod('Renders', sheet(it.renders, 'sheet--renders', function (i, b) { openViewer(it.renders, i, it.title, b); })),
       descMod(it),
-      creditsMod(it.credits)
+      creditsMod(it.credits),
+      relatedMod(it.related)
     ] }, trigger);
   }
   function openSoundDrawer(it, trigger) {
