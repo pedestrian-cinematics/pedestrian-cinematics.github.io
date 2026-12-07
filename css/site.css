@@ -116,6 +116,16 @@ a { color: inherit; }
 .watch__ring { width: 64px; height: 64px; border: 1.5px solid currentColor; border-radius: 50%; display: grid; place-items: center; transition: background 200ms var(--ease); }
 .watch:hover .watch__ring { background: rgba(237,233,223,.14); }
 
+.slide__actions { display: flex; align-items: center; gap: clamp(24px, 3vw, 40px); flex-wrap: wrap; }
+.watch-inline { gap: 12px; }
+.watch-inline .watch__ring { width: 40px; height: 40px; }
+.watch-inline .watch__ring svg { width: 14px; height: 14px; }
+.watch-inline:hover .watch__ring { background: rgba(237,233,223,.14); }
+.teaser-card { position: relative; display: block; width: 100%; padding: 0; background: #0b0b0b; color: var(--ivory); }
+.teaser-card img { width: 100%; height: auto; }
+.teaser-card .watch__ring { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 56px; height: 56px; background: rgba(0,0,0,.25); }
+.teaser-card:hover .watch__ring, .teaser-card:focus-visible .watch__ring { background: rgba(237,233,223,.18); }
+.teaser-card__meta { margin: 10px 0 0; }
 .rail { position: fixed; right: calc(var(--inset) * .65); top: 50%; transform: translateY(-50%); z-index: 20; display: flex; flex-direction: column; }
 .rail button { width: 44px; height: 30px; display: grid; place-items: center; }
 .rail button span { width: 7px; height: 7px; border-radius: 50%; border: 1px solid var(--ivory); transition: background 200ms; }

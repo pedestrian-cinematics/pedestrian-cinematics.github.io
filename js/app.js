@@ -319,7 +319,14 @@
       info.appendChild(h('h2', { class: 'slide__title', text: it.title }));
       info.appendChild(h('p', { class: 'slide__meta mono', text: it.meta }));
       var tdBtn = exploreBtn('Explore character', function (b) { open3dDrawer(it, b); });
-      info.appendChild(tdBtn); linkArt(tdArt, tdBtn);
+      if (it.teaser) {
+        var tzBtn = h('button', { class: 'explore watch-inline' }, [
+          h('span', { class: 'watch__ring', 'aria-hidden': 'true', html: ICON.play }), h('span', { text: 'Watch teaser' })
+        ]);
+        tzBtn.addEventListener('click', function () { openFilm(teaserItem(it), tzBtn); });
+        info.appendChild(h('div', { class: 'slide__actions' }, [tzBtn, tdBtn]));
+      } else info.appendChild(tdBtn);
+      linkArt(tdArt, tdBtn);
     }
     if (section === 'sound') {
       if (it.background) s.appendChild(artImage(it.background, 'slide__art', null, ''));
@@ -531,8 +538,24 @@
       creditsMod(it.credits)
     ] }, trigger);
   }
+  /* A 3D character's teaser plays in the film player. */
+  function teaserItem(it) {
+    var t = it.teaser;
+    return { title: it.title + ' / ' + t.title, video: t.video, poster: t.poster, videoNote: t.note, kind: 'teaser' };
+  }
+  function teaserMod(it) {
+    if (!it.teaser) return null;
+    var t = it.teaser;
+    var b = h('button', { class: 'teaser-card', 'aria-label': 'Play ' + t.title + ', ' + t.duration }, [
+      h('img', { src: t.thumb, alt: '', loading: 'lazy', decoding: 'async' }),
+      h('span', { class: 'watch__ring', 'aria-hidden': 'true', html: ICON.play })
+    ]);
+    b.addEventListener('click', function () { openFilm(teaserItem(it), b); });
+    return mod('Teaser', h('div', {}, [b, h('p', { class: 'teaser-card__meta mono', text: t.note + ' / ' + t.duration })]));
+  }
   function open3dDrawer(it, trigger) {
     openDrawer({ label: '3D', title: it.title, date: it.meta, modules: [
+      teaserMod(it),
       mod('Renders', sheet(it.renders, 'sheet--renders', function (i, b) { openViewer(it.renders, i, it.title, b); })),
       descMod(it),
       creditsMod(it.credits)
@@ -587,10 +610,12 @@
   /* Film player */
   function openFilm(it, trigger) {
     audio.pause();
+    var noun = it.kind === 'teaser' ? 'video' : 'film';
     var video = h('video', { src: it.video, controls: true, playsinline: true, preload: 'auto' });
-    var msg = h('p', { class: 'viewer__error', hidden: true, text: 'This film did not load. Close the player and try again.' });
-    var close = h('button', { class: 'close', 'aria-label': 'Close film', html: ICON.close, onclick: function () { popLayer(); } });
-    var panel = h('div', { class: 'viewer', role: 'dialog', 'aria-modal': 'true', 'aria-label': it.title + ', film player', tabindex: '-1' }, [
+    if (it.poster) video.setAttribute('poster', it.poster);
+    var msg = h('p', { class: 'viewer__error', hidden: true, text: 'This ' + noun + ' did not load. Close the player and try again.' });
+    var close = h('button', { class: 'close', 'aria-label': 'Close ' + noun, html: ICON.close, onclick: function () { popLayer(); } });
+    var panel = h('div', { class: 'viewer', role: 'dialog', 'aria-modal': 'true', 'aria-label': it.title + ', ' + noun + ' player', tabindex: '-1' }, [
       h('div', { class: 'viewer__top' }, [h('span', { class: 'mono', text: it.title }), close]),
       h('div', { class: 'viewer__stage' }, [video, msg]),
       h('div', { class: 'viewer__bottom' }, [h('span', { class: 'mono', text: it.videoNote || '' }), h('span')])

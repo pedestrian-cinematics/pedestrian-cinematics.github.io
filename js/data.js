@@ -729,42 +729,48 @@ window.PC_DATA = {
    ]
   },
   {
-   "slug": "thanatos",
-   "title": "Thanatos",
-   "meta": "Character study",
-   "cover": "media/3d/thanatos/02-full.jpg",
-   "coverW": 1080,
-   "coverH": 1350,
+   "slug": "the-crustarion",
+   "title": "The Crustarion",
+   "meta": "Creature study",
+   "cover": "media/3d/the-crustarion/01-full.jpg",
+   "coverW": 1440,
+   "coverH": 1800,
    "renders": [
     {
-     "thumb": "media/3d/thanatos/01-720.jpg",
-     "full": "media/3d/thanatos/01-full.jpg",
-     "w": 1080,
-     "h": 1350
+     "thumb": "media/3d/the-crustarion/01-720.jpg",
+     "full": "media/3d/the-crustarion/01-full.jpg",
+     "w": 1440,
+     "h": 1800
     },
     {
-     "thumb": "media/3d/thanatos/02-720.jpg",
-     "full": "media/3d/thanatos/02-full.jpg",
-     "w": 1080,
-     "h": 1350
+     "thumb": "media/3d/the-crustarion/02-720.jpg",
+     "full": "media/3d/the-crustarion/02-full.jpg",
+     "w": 1327,
+     "h": 1659
     },
     {
-     "thumb": "media/3d/thanatos/03-720.jpg",
-     "full": "media/3d/thanatos/03-full.jpg",
-     "w": 1080,
-     "h": 1350
+     "thumb": "media/3d/the-crustarion/03-720.jpg",
+     "full": "media/3d/the-crustarion/03-full.jpg",
+     "w": 1440,
+     "h": 1800
     },
     {
-     "thumb": "media/3d/thanatos/04-720.jpg",
-     "full": "media/3d/thanatos/04-full.jpg",
-     "w": 1080,
-     "h": 1350
+     "thumb": "media/3d/the-crustarion/04-720.jpg",
+     "full": "media/3d/the-crustarion/04-full.jpg",
+     "w": 1440,
+     "h": 1800
     },
     {
-     "thumb": "media/3d/thanatos/05-720.jpg",
-     "full": "media/3d/thanatos/05-full.jpg",
-     "w": 1080,
-     "h": 1350
+     "thumb": "media/3d/the-crustarion/05-720.jpg",
+     "full": "media/3d/the-crustarion/05-full.jpg",
+     "w": 1440,
+     "h": 1800
+    },
+    {
+     "thumb": "media/3d/the-crustarion/06-720.jpg",
+     "full": "media/3d/the-crustarion/06-full.jpg",
+     "w": 1920,
+     "h": 2400
     }
    ],
    "credits": [
@@ -812,51 +818,53 @@ window.PC_DATA = {
      "3D artist",
      "Makai Nguyen"
     ]
-   ]
+   ],
+   "teaser": {
+    "title": "Fall teaser",
+    "video": "media/3d/kalayavan/teaser-1080.mp4",
+    "poster": "media/3d/kalayavan/teaser-poster-1920.jpg",
+    "thumb": "media/3d/kalayavan/teaser-thumb-1280.jpg",
+    "duration": "0:48",
+    "note": "Fall / in production"
+   }
   },
   {
-   "slug": "the-crustarion",
-   "title": "The Crustarion",
-   "meta": "Creature study",
-   "cover": "media/3d/the-crustarion/01-full.jpg",
-   "coverW": 1440,
-   "coverH": 1800,
+   "slug": "thanatos",
+   "title": "Thanatos",
+   "meta": "Character study",
+   "cover": "media/3d/thanatos/02-full.jpg",
+   "coverW": 1080,
+   "coverH": 1350,
    "renders": [
     {
-     "thumb": "media/3d/the-crustarion/01-720.jpg",
-     "full": "media/3d/the-crustarion/01-full.jpg",
-     "w": 1440,
-     "h": 1800
+     "thumb": "media/3d/thanatos/01-720.jpg",
+     "full": "media/3d/thanatos/01-full.jpg",
+     "w": 1080,
+     "h": 1350
     },
     {
-     "thumb": "media/3d/the-crustarion/02-720.jpg",
-     "full": "media/3d/the-crustarion/02-full.jpg",
-     "w": 1327,
-     "h": 1659
+     "thumb": "media/3d/thanatos/02-720.jpg",
+     "full": "media/3d/thanatos/02-full.jpg",
+     "w": 1080,
+     "h": 1350
     },
     {
-     "thumb": "media/3d/the-crustarion/03-720.jpg",
-     "full": "media/3d/the-crustarion/03-full.jpg",
-     "w": 1440,
-     "h": 1800
+     "thumb": "media/3d/thanatos/03-720.jpg",
+     "full": "media/3d/thanatos/03-full.jpg",
+     "w": 1080,
+     "h": 1350
     },
     {
-     "thumb": "media/3d/the-crustarion/04-720.jpg",
-     "full": "media/3d/the-crustarion/04-full.jpg",
-     "w": 1440,
-     "h": 1800
+     "thumb": "media/3d/thanatos/04-720.jpg",
+     "full": "media/3d/thanatos/04-full.jpg",
+     "w": 1080,
+     "h": 1350
     },
     {
-     "thumb": "media/3d/the-crustarion/05-720.jpg",
-     "full": "media/3d/the-crustarion/05-full.jpg",
-     "w": 1440,
-     "h": 1800
-    },
-    {
-     "thumb": "media/3d/the-crustarion/06-720.jpg",
-     "full": "media/3d/the-crustarion/06-full.jpg",
-     "w": 1920,
-     "h": 2400
+     "thumb": "media/3d/thanatos/05-720.jpg",
+     "full": "media/3d/thanatos/05-full.jpg",
+     "w": 1080,
+     "h": 1350
     }
    ],
    "credits": [
