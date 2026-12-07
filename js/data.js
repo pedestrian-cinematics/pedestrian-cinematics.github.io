@@ -777,46 +777,46 @@ window.PC_DATA = {
    ]
   },
   {
-   "slug": "the-crustarion",
-   "title": "The Crustarion",
+   "slug": "the-crustarian",
+   "title": "The Crustarian",
    "meta": "Creature study",
-   "cover": "media/3d/the-crustarion/01-full.jpg",
+   "cover": "media/3d/the-crustarian/01-full.jpg",
    "coverW": 1440,
    "coverH": 1800,
    "renders": [
     {
-     "thumb": "media/3d/the-crustarion/01-720.jpg",
-     "full": "media/3d/the-crustarion/01-full.jpg",
+     "thumb": "media/3d/the-crustarian/01-720.jpg",
+     "full": "media/3d/the-crustarian/01-full.jpg",
      "w": 1440,
      "h": 1800
     },
     {
-     "thumb": "media/3d/the-crustarion/02-720.jpg",
-     "full": "media/3d/the-crustarion/02-full.jpg",
+     "thumb": "media/3d/the-crustarian/02-720.jpg",
+     "full": "media/3d/the-crustarian/02-full.jpg",
      "w": 1327,
      "h": 1659
     },
     {
-     "thumb": "media/3d/the-crustarion/03-720.jpg",
-     "full": "media/3d/the-crustarion/03-full.jpg",
+     "thumb": "media/3d/the-crustarian/03-720.jpg",
+     "full": "media/3d/the-crustarian/03-full.jpg",
      "w": 1440,
      "h": 1800
     },
     {
-     "thumb": "media/3d/the-crustarion/04-720.jpg",
-     "full": "media/3d/the-crustarion/04-full.jpg",
+     "thumb": "media/3d/the-crustarian/04-720.jpg",
+     "full": "media/3d/the-crustarian/04-full.jpg",
      "w": 1440,
      "h": 1800
     },
     {
-     "thumb": "media/3d/the-crustarion/05-720.jpg",
-     "full": "media/3d/the-crustarion/05-full.jpg",
+     "thumb": "media/3d/the-crustarian/05-720.jpg",
+     "full": "media/3d/the-crustarian/05-full.jpg",
      "w": 1440,
      "h": 1800
     },
     {
-     "thumb": "media/3d/the-crustarion/06-720.jpg",
-     "full": "media/3d/the-crustarion/06-full.jpg",
+     "thumb": "media/3d/the-crustarian/06-720.jpg",
+     "full": "media/3d/the-crustarian/06-full.jpg",
      "w": 1920,
      "h": 2400
     }
