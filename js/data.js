@@ -775,6 +775,46 @@ window.PC_DATA = {
    ]
   },
   {
+   "slug": "kalayavan",
+   "title": "Kalayavan",
+   "meta": "Character study",
+   "cover": "media/3d/kalayavan/01-full.jpg",
+   "coverW": 1080,
+   "coverH": 1350,
+   "renders": [
+    {
+     "thumb": "media/3d/kalayavan/01-720.jpg",
+     "full": "media/3d/kalayavan/01-full.jpg",
+     "w": 1080,
+     "h": 1350
+    },
+    {
+     "thumb": "media/3d/kalayavan/02-720.jpg",
+     "full": "media/3d/kalayavan/02-full.jpg",
+     "w": 1080,
+     "h": 1350
+    },
+    {
+     "thumb": "media/3d/kalayavan/03-720.jpg",
+     "full": "media/3d/kalayavan/03-full.jpg",
+     "w": 1440,
+     "h": 1800
+    },
+    {
+     "thumb": "media/3d/kalayavan/04-720.jpg",
+     "full": "media/3d/kalayavan/04-full.jpg",
+     "w": 1080,
+     "h": 1350
+    }
+   ],
+   "credits": [
+    [
+     "3D artist",
+     "Makai Nguyen"
+    ]
+   ]
+  },
+  {
    "slug": "the-crustarion",
    "title": "The Crustarion",
    "meta": "Creature study",
