@@ -133,9 +133,9 @@ window.PC_DATA = {
    "slug": "the-robbery",
    "title": "The Robbery",
    "meta": "2023 / Stop-motion short / 2:29",
-   "cover": "media/films/the-robbery/cover-960.jpg",
+   "cover": "media/films/the-robbery/cover-1920.jpg",
    "coverPosition": "50% 45%",
-   "video": "media/films/the-robbery/film-540.mp4",
+   "video": "media/films/the-robbery/film-1080.mp4",
    "description": "A LEGO stop-motion film about a robbery and getaway, using split-screen sequences to follow simultaneous action through the escape.",
    "credits": [
     [
