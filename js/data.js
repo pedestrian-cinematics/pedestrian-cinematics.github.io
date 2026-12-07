@@ -176,6 +176,12 @@ window.PC_DATA = {
    "slug": "high-school",
    "title": "High school",
    "meta": "Photographic collection / 18 photographs",
+   "credits": [
+    [
+     "Photographer",
+     "Makai Nguyen"
+    ]
+   ],
    "cover": "media/stills/high-school/cover-2560.jpg",
    "photos": [
     {
@@ -293,6 +299,12 @@ window.PC_DATA = {
    "title": "Light",
    "meta": "Photographic collection / 12 photographs",
    "coverPositionMobile": "32% 50%",
+   "credits": [
+    [
+     "Photographer",
+     "Makai Nguyen"
+    ]
+   ],
    "cover": "media/stills/light/cover-2560.jpg",
    "photos": [
     {
@@ -373,6 +385,12 @@ window.PC_DATA = {
    "slug": "bodhi",
    "title": "Bodhi",
    "meta": "Photographic collection / 7 photographs",
+   "credits": [
+    [
+     "Photographer",
+     "Makai Nguyen"
+    ]
+   ],
    "cover": "media/stills/bodhi/cover-2560.jpg",
    "photos": [
     {
@@ -423,6 +441,12 @@ window.PC_DATA = {
    "slug": "gallon-challenge",
    "title": "Gallon challenge",
    "meta": "Photographic collection / 10 photographs",
+   "credits": [
+    [
+     "Photographer",
+     "Makai Nguyen"
+    ]
+   ],
    "cover": "media/stills/gallon-challenge/cover-2560.jpg",
    "photos": [
     {
@@ -492,6 +516,12 @@ window.PC_DATA = {
    "title": "Living things",
    "meta": "Photographic collection / 9 photographs",
    "coverPositionMobile": "68% 50%",
+   "credits": [
+    [
+     "Photographer",
+     "Makai Nguyen"
+    ]
+   ],
    "cover": "media/stills/living-things/cover-2560.jpg",
    "photos": [
     {
@@ -554,6 +584,12 @@ window.PC_DATA = {
    "slug": "signs",
    "title": "Signs",
    "meta": "Photographic collection / 10 photographs",
+   "credits": [
+    [
+     "Photographer",
+     "Makai Nguyen"
+    ]
+   ],
    "cover": "media/stills/signs/cover-2560.jpg",
    "photos": [
     {
@@ -622,6 +658,12 @@ window.PC_DATA = {
    "slug": "portugal",
    "title": "Portugal",
    "meta": "Photographic collection / 10 photographs",
+   "credits": [
+    [
+     "Photographer",
+     "Makai Nguyen"
+    ]
+   ],
    "cover": "media/stills/portugal/cover-2560.jpg",
    "photos": [
     {
