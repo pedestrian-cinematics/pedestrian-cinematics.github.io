@@ -1,6 +1,6 @@
 /* Pedestrian Cinematics prototype.
    Plain JavaScript, no build step, so the site opens straight from the folder (file://).
-   Routes use the hash (#/films/vengeance). Behaviour follows docs/Pedestrian_Cinematics_Design_Guide.md. */
+   Each page has a real address (/films/vengeance/); old #/ links are forwarded. Behaviour follows docs/Pedestrian_Cinematics_Design_Guide.md. */
 (function () {
   'use strict';
 
@@ -46,14 +46,27 @@
   function store(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } }
 
   /* ---------- routing ---------- */
+  var ROOT = new URL(document.baseURI).pathname;
+  function pathFor(route) {
+    var clean = route.split('/').filter(Boolean).join('/');
+    return ROOT + (clean ? clean + '/' : '');
+  }
+  // Links shared before the site had real addresses look like #/films/vengeance.
+  function upgradeHash() {
+    if (location.hash.indexOf('#/') !== 0) return false;
+    history.replaceState(null, '', pathFor(location.hash.slice(2)));
+    return true;
+  }
   function parse() {
-    var parts = (location.hash || '#/').replace(/^#\/?/, '').split('/').filter(Boolean);
+    var parts = location.pathname.slice(ROOT.length).replace(/index\.html$/, '').split('/').filter(Boolean);
     return { section: parts[0] || '', slug: parts[1] || '' };
   }
   var current = { section: null, cleanup: null, exhibition: null };
+  var shownPath = null, firstLoad = true;
 
   function go() {
     var r = parse();
+    shownPath = location.pathname;
     closeAllLayers(true);
     if (current.section === r.section && current.exhibition && r.slug && current.exhibition.scrollToSlug(r.slug)) return;
     var change = function () { render(r); };
@@ -63,7 +76,24 @@
       setTimeout(function () { change(); requestAnimationFrame(function () { curtain.classList.remove('is-down'); }); }, 150);
     }
   }
-  window.addEventListener('hashchange', go);
+  window.addEventListener('popstate', function () {
+    if (upgradeHash() || location.pathname !== shownPath) go();
+  });
+  window.addEventListener('hashchange', function () { if (upgradeHash()) go(); });
+
+  // Move between pages without reloading, so audio keeps playing.
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || a.target) return;
+    if (a.getAttribute('href') === '#main') { e.preventDefault(); main.focus(); return; }
+    var url = new URL(a.href);
+    if (url.origin !== location.origin || url.pathname.indexOf(ROOT) !== 0) return;
+    e.preventDefault();
+    if (url.pathname === location.pathname) return;
+    history.pushState(null, '', url.pathname);
+    go();
+  });
 
   function render(r) {
     if (current.cleanup) current.cleanup();
@@ -114,13 +144,13 @@
       previews[k] = h('img', { class: 'portal__layer portal__preview', src: site.previews[k], alt: '', 'aria-hidden': 'true', loading: 'lazy' });
     });
     var nav = h('nav', { class: 'portal__nav', 'aria-label': 'Sections' }, ['films', 'stills', '3d', 'sound', 'info'].map(function (k) {
-      return h('a', { href: '#/' + k, 'data-preview': k, text: SECTION_NAMES[k] });
+      return h('a', { href: pathFor(k), 'data-preview': k, text: SECTION_NAMES[k] });
     }));
     var credit = h('span', { class: 'portal__credit mono', 'data-when': 'revealed', text: site.intro.credit });
     var soundBtn = h('button', { class: 'portal__control', 'data-when': 'intro', html: ICON.wave + '<span>Experience with sound</span>' });
     var skipBtn = h('button', { class: 'portal__control', 'data-when': 'intro', text: 'Skip intro' });
     var replayBtn = h('button', { class: 'portal__control', 'data-when': 'revealed', html: ICON.wave + '<span>Replay with sound</span>' });
-    var mark = h('a', { class: 'wordmark wordmark--compact portal__mark', href: '#/', 'aria-label': STUDIO + ', home' }, [h('span', { text: 'Pedestrian' }), h('span', { text: 'Cinematics' })]);
+    var mark = h('a', { class: 'wordmark wordmark--compact portal__mark', href: ROOT, 'aria-label': STUDIO + ', home' }, [h('span', { text: 'Pedestrian' }), h('span', { text: 'Cinematics' })]);
     var skipIntro = store('pc_intro_seen_v1') || reduced;
     var portal = h('section', { class: 'portal', 'data-state': skipIntro ? 'revealed' : 'intro', 'aria-label': STUDIO }, [
       resting, loop, video
@@ -225,6 +255,7 @@
       start = items.findIndex(function (it) { return it.slug === slug; });
       if (start < 0) return renderNotFound();
     }
+    var settled = false, arriving = firstLoad;
     var ex = h('div', { class: 'ex' });
     main.appendChild(h('h1', { class: 'visually-hidden', text: SECTION_NAMES[section] }));
     main.appendChild(ex);
@@ -246,15 +277,21 @@
 
     var active = -1;
     function setActive(i) {
-      if (i === active) return;
+      if (i === active || (!settled && i !== start)) return;
+      var opening = !settled; settled = true;
       active = i;
       var it = items[i];
       rail.querySelectorAll('button').forEach(function (b, j) { b.setAttribute('aria-current', String(j === i)); });
       counter.textContent = pad2(i + 1) + ' / ' + pad2(items.length);
       nextBtn.hidden = i >= items.length - 1;
+      // On arrival keep the page's own address and title; follow the visitor after that.
+      if (opening) {
+        if (!arriving) document.title = (slug ? it.title : SECTION_NAMES[section]) + ' | ' + STUDIO;
+        return;
+      }
       document.title = it.title + ' | ' + STUDIO;
-      var target = '#/' + section + '/' + it.slug;
-      if (location.hash !== target) history.replaceState(null, '', target);
+      var target = pathFor(section + '/' + it.slug);
+      if (location.pathname !== target) { history.replaceState(null, '', target); shownPath = target; }
     }
     function scrollToIndex(i, instant) {
       if (i < 0 || i >= slides.length) return;
@@ -426,7 +463,7 @@
     np.hidden = !show;
     if (show) {
       npToggle.innerHTML = ICON.pause; npToggle.setAttribute('aria-label', 'Pause ' + audio.title());
-      npTitle.textContent = audio.title(); npTitle.href = '#/sound/' + audio.slug;
+      npTitle.textContent = audio.title(); npTitle.href = pathFor('sound/' + audio.slug);
     }
   }
   npToggle.addEventListener('click', function () { audio.pause(); });
@@ -656,9 +693,11 @@
     header.hidden = false;
     main.appendChild(h('div', { class: 'notfound' }, [h('div', {}, [
       h('h1', { class: 'slide__title', text: 'This page does not exist.' }),
-      h('p', {}, [h('a', { href: '#/', text: 'Return to the homepage' })])
+      h('p', {}, [h('a', { href: ROOT, text: 'Return to the homepage' })])
     ])]));
   }
 
+  upgradeHash();
   go();
+  firstLoad = false;
 })();

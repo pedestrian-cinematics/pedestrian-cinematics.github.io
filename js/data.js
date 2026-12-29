@@ -83,7 +83,7 @@ window.PC_DATA = {
    "related": [
     {
      "label": "Original score",
-     "href": "#/sound/i-forgive-you"
+     "href": "/sound/i-forgive-you/"
     }
    ]
   },
@@ -131,7 +131,7 @@ window.PC_DATA = {
    "related": [
     {
      "label": "Original score",
-     "href": "#/sound/vengeance"
+     "href": "/sound/vengeance/"
     }
    ]
   },
@@ -878,7 +878,7 @@ window.PC_DATA = {
    "related": [
     {
      "label": "Teaser score: Fall",
-     "href": "#/sound/fall"
+     "href": "/sound/fall/"
     }
    ]
   },
@@ -1328,7 +1328,7 @@ window.PC_DATA = {
    "related": [
     {
      "label": "Watch the film",
-     "href": "#/films/i-forgive-you"
+     "href": "/films/i-forgive-you/"
     }
    ]
   },
@@ -1726,7 +1726,7 @@ window.PC_DATA = {
    "related": [
     {
      "label": "Watch the film",
-     "href": "#/films/vengeance"
+     "href": "/films/vengeance/"
     }
    ]
   },
@@ -1928,7 +1928,7 @@ window.PC_DATA = {
    "related": [
     {
      "label": "Watch the teaser",
-     "href": "#/3d/kalayavan"
+     "href": "/3d/kalayavan/"
     }
    ]
   }
